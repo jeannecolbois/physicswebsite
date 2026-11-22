@@ -1,0 +1,90 @@
+# Hand-edited settings for the AUTOMATIC publication list.
+#
+# The list itself (_data/publications.yml) is generated from arXiv and Crossref
+# by scripts/update_publications.py. Use this file to tweak the result.
+# Changes take effect the next time the script runs (on every push to GitHub,
+# every night, or locally with `make update`).
+
+settings:
+  arxiv_query: "au:Colbois"            # arXiv API search query
+  author_names:                        # spellings of my name accepted on arXiv
+    - Jeanne Colbois
+    - J. Colbois
+  me: J. Colbois                       # written in bold in author lists
+  crossref_family_name: Colbois        # used to find journal versions on Crossref
+
+# arXiv identifiers that should NOT appear on the website.
+exclude:
+  - "1811.10823"   # Quantum Nanoskyrmions (2018) - not listed on the original website
+
+# Per-paper adjustments, keyed by arXiv identifier. Available keys:
+#   title            replace the arXiv title
+#   doi              force the DOI of the published version (if not found automatically)
+#   badge            e.g. "Editor's suggestion" (detected automatically for APS when on arXiv)
+#   links            extra links shown under the paper: list of {name, url}
+#   highlight        false = do not list the paper in "Highlights <year>" on the homepage
+#   highlight_label  label used in the highlights/news (default: journal, e.g. "PRL")
+#   announce         false = no automatic news item for this paper
+#   news_preprint    custom news text when the preprint appears (Markdown)
+#   news_published   custom news text when the paper is published (Markdown)
+overrides:
+  "2510.24704":
+    news_published: >-
+      Our work on long-range resonances in quasiperiodic many-body localization
+      ([arXiv:2510.24704](https://arxiv.org/abs/2510.24704)) has been published in
+      [Physical Review Letters](https://doi.org/10.1103/h9mp-t4qz). Congratulations Ashirbad!
+
+  "2505.05889":
+    news_published: >-
+      A new mechanism leading to a staircase of topological origin in a classical system
+      ([arXiv:2505.05889](https://arxiv.org/abs/2505.05889))
+
+  "2504.10566":
+    badge: Editor's suggestion
+    links:
+      - name: Talk by Nicolas Laflorencie partially covering this topic
+        url: https://www.youtube.com/watch?v=i5sK81rXOlA
+      - name: Visual abstract
+        url: https://slides.com/jeannecolbois/visual-abstract-cat-states-carrying-long-range-correlations-in-the-many-body-localized-phase/fullscreen
+    news_published: >-
+      Our work "Cat states carrying long-range correlations in the many-body localized phase"
+      ([arXiv:2504.10566](https://arxiv.org/abs/2504.10566)) has been
+      [published as an Editor's suggestion in PRB](https://link.aps.org/doi/10.1103/gtfr-nblw)
+
+  "2410.10325":
+    title: Statistics of systemwide correlations in the random-field XXZ chain
+    links:
+      - name: Talk by Nicolas Laflorencie
+        url: https://www.youtube.com/watch?v=i5sK81rXOlA
+      - name: Visual abstract
+        url: https://slides.com/jeannecolbois/visual-abstract-statistics-of-systemwide-correlations/fullscreen
+
+  "2403.09608":
+    title: Interaction-driven instabilities in the random-field XXZ chain
+    links:
+      - name: Talk by Fabien Alet
+        url: https://www.youtube.com/watch?v=k-JQGpenBPQ
+      - name: Visual abstract
+        url: https://slides.com/jeannecolbois/visual-abstract-interaction-driven-instabilities-in-the-random-field-xxz-chain/fullscreen
+
+  "2306.09046":
+    links:
+      - name: Visual abstract
+        url: https://slides.com/jeannecolbois/visual-abstract-critical-line-of-the-triangular-ising-antiferromagnet-in-a-field-from-a-c3-symmetric-corner-transfer-matrix-algorithm/fullscreen
+
+  "2305.10574":
+    links:
+      - name: Visual abstract
+        url: https://slides.com/jeannecolbois/extreme-statistics-in-random-spin-chains/fullscreen
+
+# Items that are not on arXiv (thesis, book chapters, ...). Keys:
+#   title, authors (list), date ("YYYY" or "YYYY-MM-DD"), citation, url,
+#   kind ("thesis", "article", "other"), links (list of {name, url})
+# Items of kind "article" are numbered together with the arXiv papers.
+extra:
+  - title: "PhD Thesis: Tensor network investigation of frustrated Ising models"
+    kind: thesis
+    authors: [J. Colbois]
+    date: "2022"
+    citation: EPFL Thesis 9290 (2022)
+    url: https://infoscience.epfl.ch/handle/20.500.14299/187568

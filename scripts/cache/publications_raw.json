@@ -1,0 +1,686 @@
+{
+ "1811.10823": {
+  "arxiv": {
+   "arxiv_id": "1811.10823",
+   "authors": [
+    "O. M. Sotnikov",
+    "V. V. Mazurenko",
+    "J. Colbois",
+    "F. Mila",
+    "M. I. Katsnelson",
+    "E. A. Stepanov"
+   ],
+   "doi": "",
+   "journal_ref": "",
+   "submitted": "2018-11-27",
+   "title": "Quantum Nanoskyrmions",
+   "version": "v1"
+  },
+  "journal": null
+ },
+ "2004.13526": {
+  "arxiv": {
+   "arxiv_id": "2004.13526",
+   "authors": [
+    "O. M. Sotnikov",
+    "V. V. Mazurenko",
+    "J. Colbois",
+    "F. Mila",
+    "M. I. Katsnelson",
+    "E. A. Stepanov"
+   ],
+   "doi": "10.1103/PhysRevB.103.L060404",
+   "journal_ref": "Phys. Rev. B 103, 060404 (2021)",
+   "submitted": "2020-04-28",
+   "title": "Probing the topology of the quantum analog of a classical skyrmion",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "O. M.",
+     "Sotnikov"
+    ],
+    [
+     "V. V.",
+     "Mazurenko"
+    ],
+    [
+     "J.",
+     "Colbois"
+    ],
+    [
+     "F.",
+     "Mila"
+    ],
+    [
+     "M. I.",
+     "Katsnelson"
+    ],
+    [
+     "E. A.",
+     "Stepanov"
+    ]
+   ],
+   "doi": "10.1103/physrevb.103.l060404",
+   "journal": "Physical Review B",
+   "journal_short": "Phys. Rev. B",
+   "number": "L060404",
+   "published": "2021-02-12",
+   "volume": "103"
+  }
+ },
+ "2006.14341": {
+  "arxiv": {
+   "arxiv_id": "2006.14341",
+   "authors": [
+    "Bram Vanhecke",
+    "Jeanne Colbois",
+    "Laurens Vanderstraeten",
+    "Frank Verstraete",
+    "Frédéric Mila"
+   ],
+   "doi": "10.1103/PhysRevResearch.3.013041",
+   "journal_ref": "Phys. Rev. Research 3, 013041 (2021)",
+   "submitted": "2020-06-25",
+   "title": "Solving frustrated Ising models using tensor networks",
+   "version": "v4"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Bram",
+     "Vanhecke"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Laurens",
+     "Vanderstraeten"
+    ],
+    [
+     "Frank",
+     "Verstraete"
+    ],
+    [
+     "Frédéric",
+     "Mila"
+    ]
+   ],
+   "doi": "10.1103/physrevresearch.3.013041",
+   "journal": "Physical Review Research",
+   "journal_short": "Phys. Rev. Research",
+   "number": "013041",
+   "published": "2021-01-13",
+   "volume": "3"
+  }
+ },
+ "2008.08408": {
+  "arxiv": {
+   "arxiv_id": "2008.08408",
+   "authors": [
+    "Samuel Nyckees",
+    "Jeanne Colbois",
+    "Frédéric Mila"
+   ],
+   "doi": "10.1016/j.nuclphysb.2021.115365",
+   "journal_ref": "",
+   "submitted": "2020-08-19",
+   "title": "Identifying the Huse-Fisher universality class of the three-state chiral Potts model",
+   "version": "v1"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Samuel",
+     "Nyckees"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Frédéric",
+     "Mila"
+    ]
+   ],
+   "doi": "10.1016/j.nuclphysb.2021.115365",
+   "journal": "Nuclear Physics B",
+   "journal_short": "Nuclear Physics B",
+   "number": "115365",
+   "published": "2021-04-01",
+   "volume": "965"
+  }
+ },
+ "2104.09927": {
+  "arxiv": {
+   "arxiv_id": "2104.09927",
+   "authors": [
+    "Jeanne Colbois",
+    "Kevin Hofhuis",
+    "Zhaochu Luo",
+    "Xueqiao Wang",
+    "Aleš Hrabec",
+    "Laura J. Heyderman",
+    "Frédéric Mila"
+   ],
+   "doi": "10.1103/PhysRevB.104.024418",
+   "journal_ref": "Phys. Rev. B 104, 024418 (2021)",
+   "submitted": "2021-04-20",
+   "title": "Artificial out-of-plane Ising antiferromagnet on the kagome lattice with very small further neighbour couplings",
+   "version": "v3"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Kevin",
+     "Hofhuis"
+    ],
+    [
+     "Zhaochu",
+     "Luo"
+    ],
+    [
+     "Xueqiao",
+     "Wang"
+    ],
+    [
+     "Aleš",
+     "Hrabec"
+    ],
+    [
+     "Laura J.",
+     "Heyderman"
+    ],
+    [
+     "Frédéric",
+     "Mila"
+    ]
+   ],
+   "doi": "10.1103/physrevb.104.024418",
+   "journal": "Physical Review B",
+   "journal_short": "Phys. Rev. B",
+   "number": "024418",
+   "published": "2021-07-13",
+   "volume": "104"
+  }
+ },
+ "2206.11788": {
+  "arxiv": {
+   "arxiv_id": "2206.11788",
+   "authors": [
+    "Jeanne Colbois",
+    "Bram Vanhecke",
+    "Laurens Vanderstraeten",
+    "Andrew Smerald",
+    "Frank Verstraete",
+    "Frédéric Mila"
+   ],
+   "doi": "10.1103/PhysRevB.106.174403",
+   "journal_ref": "Phys. Rev. B 106, 174403 (2022)",
+   "submitted": "2022-06-23",
+   "title": "Partial lifting of degeneracy in the $J_1-J_2-J_3$ Ising antiferromagnet on the kagome lattice",
+   "version": "v3"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Bram",
+     "Vanhecke"
+    ],
+    [
+     "Laurens",
+     "Vanderstraeten"
+    ],
+    [
+     "Andrew",
+     "Smerald"
+    ],
+    [
+     "Frank",
+     "Verstraete"
+    ],
+    [
+     "Frédéric",
+     "Mila"
+    ]
+   ],
+   "doi": "10.1103/physrevb.106.174403",
+   "journal": "Physical Review B",
+   "journal_short": "Phys. Rev. B",
+   "number": "174403",
+   "published": "2022-11-02",
+   "volume": "106"
+  }
+ },
+ "2305.10574": {
+  "arxiv": {
+   "arxiv_id": "2305.10574",
+   "authors": [
+    "Jeanne Colbois",
+    "Nicolas Laflorencie"
+   ],
+   "doi": "10.1103/PhysRevB.108.144206",
+   "journal_ref": "Phys. Rev. B 108, 144206 (2023)",
+   "submitted": "2023-05-17",
+   "title": "Breaking the chains: extreme value statistics and localization in random spin chains",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Nicolas",
+     "Laflorencie"
+    ]
+   ],
+   "doi": "10.1103/physrevb.108.144206",
+   "journal": "Physical Review B",
+   "journal_short": "Phys. Rev. B",
+   "number": "144206",
+   "published": "2023-10-24",
+   "volume": "108"
+  }
+ },
+ "2306.09046": {
+  "arxiv": {
+   "arxiv_id": "2306.09046",
+   "authors": [
+    "Samuel Nyckees",
+    "Afonso Rufino",
+    "Frédéric Mila",
+    "Jeanne Colbois"
+   ],
+   "doi": "10.1103/PhysRevE.108.064132",
+   "journal_ref": "Physical Review E 108, 064132 (2023)",
+   "submitted": "2023-06-15",
+   "title": "Critical line of the triangular Ising antiferromagnet in a field from a $C_3$-symmetric corner transfer matrix algorithm",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Samuel",
+     "Nyckees"
+    ],
+    [
+     "Afonso",
+     "Rufino"
+    ],
+    [
+     "Frédéric",
+     "Mila"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ]
+   ],
+   "doi": "10.1103/physreve.108.064132",
+   "journal": "Physical Review E",
+   "journal_short": "Phys. Rev. E",
+   "number": "064132",
+   "published": "2023-12-21",
+   "volume": "108"
+  }
+ },
+ "2403.09608": {
+  "arxiv": {
+   "arxiv_id": "2403.09608",
+   "authors": [
+    "Jeanne Colbois",
+    "Fabien Alet",
+    "Nicolas Laflorencie"
+   ],
+   "doi": "10.1103/PhysRevLett.133.116502",
+   "journal_ref": "Phys. Rev. Lett. 133, 116502 (2024)",
+   "submitted": "2024-03-14",
+   "title": "Interaction-Driven Instabilities in the Random-Field XXZ Chain",
+   "version": "v1"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Fabien",
+     "Alet"
+    ],
+    [
+     "Nicolas",
+     "Laflorencie"
+    ]
+   ],
+   "doi": "10.1103/physrevlett.133.116502",
+   "journal": "Physical Review Letters",
+   "journal_short": "Phys. Rev. Lett.",
+   "number": "116502",
+   "published": "2024-09-12",
+   "volume": "133"
+  }
+ },
+ "2410.10325": {
+  "arxiv": {
+   "arxiv_id": "2410.10325",
+   "authors": [
+    "Jeanne Colbois",
+    "Fabien Alet",
+    "Nicolas Laflorencie"
+   ],
+   "doi": "10.1103/PhysRevB.110.214210",
+   "journal_ref": "Physical Review B 110, 214210 (2024)",
+   "submitted": "2024-10-14",
+   "title": "Statistics of systemwide correlations in the random-field XXZ chain: Importance of rare events in the many-body localized phase",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Fabien",
+     "Alet"
+    ],
+    [
+     "Nicolas",
+     "Laflorencie"
+    ]
+   ],
+   "doi": "10.1103/physrevb.110.214210",
+   "journal": "Physical Review B",
+   "journal_short": "Phys. Rev. B",
+   "number": "214210",
+   "published": "2024-12-26",
+   "volume": "110"
+  }
+ },
+ "2504.10566": {
+  "arxiv": {
+   "arxiv_id": "2504.10566",
+   "authors": [
+    "Nicolas Laflorencie",
+    "Jeanne Colbois",
+    "Fabien Alet"
+   ],
+   "doi": "10.1103/gtfr-nblw",
+   "journal_ref": "Phys. Rev. B 112, 224207 (2025). Editors' Suggestion",
+   "submitted": "2025-04-14",
+   "title": "Cat states carrying long-range correlations in the many-body localized phase",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Nicolas",
+     "Laflorencie"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Fabien",
+     "Alet"
+    ]
+   ],
+   "doi": "10.1103/gtfr-nblw",
+   "journal": "Physical Review B",
+   "journal_short": "Phys. Rev. B",
+   "number": "224207",
+   "published": "2025-12-15",
+   "volume": "112"
+  }
+ },
+ "2505.05889": {
+  "arxiv": {
+   "arxiv_id": "2505.05889",
+   "authors": [
+    "Afonso Rufino",
+    "Samuel Nyckees",
+    "Jeanne Colbois",
+    "Frédéric Mila"
+   ],
+   "doi": "10.1103/dgyr-5y75",
+   "journal_ref": "Phys. Rev. Lett. 136, 086701 (2026)",
+   "submitted": "2025-05-09",
+   "title": "Topological Devil's staircase in a constrained kagome Ising antiferromagnet",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Afonso",
+     "Rufino"
+    ],
+    [
+     "Samuel",
+     "Nyckees"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Frédéric",
+     "Mila"
+    ]
+   ],
+   "doi": "10.1103/dgyr-5y75",
+   "journal": "Physical Review Letters",
+   "journal_short": "Phys. Rev. Lett.",
+   "number": "086701",
+   "published": "2026-02-23",
+   "volume": "136"
+  }
+ },
+ "2510.24704": {
+  "arxiv": {
+   "arxiv_id": "2510.24704",
+   "authors": [
+    "Ashirbad Padhan",
+    "Jeanne Colbois",
+    "Fabien Alet",
+    "Nicolas Laflorencie"
+   ],
+   "doi": "10.1103/h9mp-t4qz",
+   "journal_ref": "Phys. Rev. Lett. 136, 197101 (2026)",
+   "submitted": "2025-10-28",
+   "title": "Long-range resonances in quasiperiodic many-body localization",
+   "version": "v2"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Ashirbad",
+     "Padhan"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Fabien",
+     "Alet"
+    ],
+    [
+     "Nicolas",
+     "Laflorencie"
+    ]
+   ],
+   "doi": "10.1103/h9mp-t4qz",
+   "journal": "Physical Review Letters",
+   "journal_short": "Phys. Rev. Lett.",
+   "number": "197101",
+   "published": "2026-05-15",
+   "volume": "136"
+  }
+ },
+ "2512.09029": {
+  "arxiv": {
+   "arxiv_id": "2512.09029",
+   "authors": [
+    "Jeanne Colbois",
+    "Natalia Chepiga",
+    "Shaffique Adam",
+    "Gabriel Lemarié",
+    "Nicolas Laflorencie"
+   ],
+   "doi": "",
+   "journal_ref": "",
+   "submitted": "2025-12-09",
+   "title": "Extreme statistics as a probe of the superfluid to Bose-glass Berezinskii-Kosterlitz-Thouless transition",
+   "version": "v1"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Natalia",
+     "Chepiga"
+    ],
+    [
+     "Shaffique",
+     "Adam"
+    ],
+    [
+     "Gabriel",
+     "Lemarié"
+    ],
+    [
+     "Nicolas",
+     "Laflorencie"
+    ]
+   ],
+   "doi": "10.1088/1367-2630/ae9397",
+   "journal": "New Journal of Physics",
+   "journal_short": "New J. Phys.",
+   "number": "083510",
+   "published": "2026-08-01",
+   "volume": "28"
+  }
+ },
+ "2609.04854": {
+  "arxiv": {
+   "arxiv_id": "2609.04854",
+   "authors": [
+    "T. Wang",
+    "F. Museur",
+    "G. M. Macauley",
+    "J. Colbois",
+    "L. Berchialla",
+    "F. Flicker",
+    "P. M. Derlet",
+    "L. J. Heyderman"
+   ],
+   "doi": "",
+   "journal_ref": "",
+   "submitted": "2026-09-04",
+   "title": "Excitation caging in a vertex-frustrated quasiperiodic Einstein artificial spin ice",
+   "version": "v1"
+  },
+  "journal": null
+ },
+ "2609.07140": {
+  "arxiv": {
+   "arxiv_id": "2609.07140",
+   "authors": [
+    "Rémy Dangoisse",
+    "Jeanne Colbois",
+    "Laurent Del Rey",
+    "Nicolas Rougemaille",
+    "Johann Coraux"
+   ],
+   "doi": "10.1038/s41467-026-76906-5",
+   "journal_ref": "Nature Communication 2026",
+   "submitted": "2026-09-07",
+   "title": "Probing magnetic correlations in space and time within predefined topological sectors of a macroscopic spin liquid",
+   "version": "v1"
+  },
+  "journal": {
+   "authors": [
+    [
+     "Rémy",
+     "Dangoisse"
+    ],
+    [
+     "Jeanne",
+     "Colbois"
+    ],
+    [
+     "Laurent",
+     "Del Rey"
+    ],
+    [
+     "Nicolas",
+     "Rougemaille"
+    ],
+    [
+     "Johann",
+     "Coraux"
+    ]
+   ],
+   "doi": "10.1038/s41467-026-76906-5",
+   "journal": "Nature Communications",
+   "journal_short": "Nat. Commun.",
+   "number": "10271",
+   "published": "2026-08-27",
+   "volume": "17"
+  }
+ },
+ "2609.25276": {
+  "arxiv": {
+   "arxiv_id": "2609.25276",
+   "authors": [
+    "Marta Brzezińska",
+    "Jeanne Colbois",
+    "Loïc Herviou"
+   ],
+   "doi": "",
+   "journal_ref": "",
+   "submitted": "2026-09-21",
+   "title": "Finite-state automata for exact matrix product operators of tight-binding Hamiltonians: fractals, quasicrystals, trees and hyperbolic lattices",
+   "version": "v1"
+  },
+  "journal": null
+ },
+ "2610.28298": {
+  "arxiv": {
+   "arxiv_id": "2610.28298",
+   "authors": [
+    "T. Vignau Costa",
+    "J. Colbois",
+    "G. L. Rossini",
+    "F. Mila",
+    "D. C. Cabra",
+    "S. A. Grigera",
+    "R. A. Borzi"
+   ],
+   "doi": "",
+   "journal_ref": "",
+   "submitted": "2026-10-20",
+   "title": "Classical spin liquids in the kagome Ising model, and their link with magnetoelasticity",
+   "version": "v1"
+  },
+  "journal": null
+ }
+}
