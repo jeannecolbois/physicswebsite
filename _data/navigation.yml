@@ -14,6 +14,23 @@
       url: /talks
 - title: Resources
   url: /resources
+  children:
+    - title: Tensor networks
+      url: /resources/tensor-networks
+    - title: Condensed matter
+      url: /resources/condensed-matter
+    - title: Paper complements
+      url: /resources/paper-complements
+    - title: Behind Physics
+      url: /resources/behind-physics
+    - title: "\"How to's\""
+      url: /resources/how-tos
+    - title: Diversity
+      url: /resources/diversity
+    - title: Grenoble
+      url: /resources/grenoble
+    - title: Fun
+      url: /resources/fun
 - title: Join Us
   url: /workwithme
 - title: Contact

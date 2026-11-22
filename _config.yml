@@ -16,6 +16,16 @@ home:
   news_items: 10        # how many items in "Recent news"
   highlight_years: 3    # how many "Highlights <year>" sections to show
 
+# Front matter shared by all pages in resources/ (one page per Resources section)
+defaults:
+  - scope:
+      path: "resources"
+    values:
+      layout: resource
+      banner_title: Resources
+      banner: /assets/images/banners/resources.webp
+      banner_position: 50% 71%
+
 markdown: kramdown
 kramdown:
   input: GFM

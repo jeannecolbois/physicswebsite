@@ -21,7 +21,9 @@ hosted on GitHub Pages. It reproduces the style of the original Odoo site.
 | Homepage personal highlights | `_data/highlights.yml` |
 | Publication tweaks (hide a paper, add links/visual abstracts, badge, custom news text, thesis) | `_data/publications_manual.yml` |
 | Homepage introduction | `index.html` |
-| Research, People, Resources, Join us, Contact | `research.md`, `people.md`, `resources.md`, `workwithme.md`, `contactus.md` (Markdown) |
+| Research, People, Join us, Contact | `research.md`, `people.md`, `workwithme.md`, `contactus.md` (Markdown) |
+| Resources sections (one page each) | `resources/*.md`; overview in `resources.md`, shared introduction in `_includes/resources-intro.html` |
+| Add a Resources section | create `resources/<name>.md` (copy an existing one) and add it under Resources in `_data/navigation.yml` |
 | Menu | `_data/navigation.yml` |
 | Colors, fonts, layout | `assets/css/main.css` |
 | Images and files | `assets/images/`, `assets/files/` |

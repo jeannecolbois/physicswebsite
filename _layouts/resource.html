@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout of the Resources pages: same banner, introduction and section links
+  on every page, then the section heading and its content.
+  The introduction is in _includes/resources-intro.html; the list of sections
+  is the "Resources" entry of _data/navigation.yml.
+{%- endcomment -%}
+{% include banner.html %}
+<div class="container page-content">
+  {% include resources-intro.html %}
+  {%- if page.title != page.banner_title %}
+  <h1 class="section-title">{{ page.title }}</h1>
+  {%- endif %}
+  {{ content }}
+</div>

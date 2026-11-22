@@ -1,0 +1,9 @@
+<p class="resources-intro">In this part of the website, you will find a very subjective and non-exhaustive selection of links to introductory material, papers, videos and blogs which I enjoyed.</p>
+<p>Suggestions welcome!</p>
+{%- assign resources = site.data.navigation | where: "title", "Resources" | first %}
+<nav class="toc section-nav" aria-label="Resources sections">
+  {%- for child in resources.children %}
+  <a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title }}</a>
+  {%- unless forloop.last %}<span aria-hidden="true"> | </span>{% endunless %}
+  {%- endfor %}
+</nav>
