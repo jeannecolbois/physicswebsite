@@ -4,7 +4,7 @@ title: Research
 permalink: /research-1
 banner: /assets/images/banners/research.webp
 banner_position: 50% 56%
-subtitle: Lines
+title_line2: Lines
 ---
 
 ## Context: quantum matter and the many-body problem

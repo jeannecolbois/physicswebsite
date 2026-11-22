@@ -17,7 +17,6 @@ subtitle: "Presentation slides [here](https://slides.com/jeannecolbois)."
     {%- if t.location %}, {{ t.location }}{% endif -%}
     {%- if t.host %} (host: {{ t.host }}){% endif -%}
     {%- if t.type %} <span class="talk-type">[{{ t.type }}]</span>{% endif -%}
-    {%- if t.date contains '-' %} <span class="muted small">{% include date.html date=t.date %}</span>{% endif -%}
   </div>
   {%- if t.title %}
   <div class="talk-title">{{ t.title }}{% if t.slides %} - <a href="{{ t.slides }}">slides</a>{% endif %}</div>

@@ -141,6 +141,7 @@ strong, b { font-weight: 600; }
   font-weight: 700;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
+.banner h1 .banner-line2 { font-weight: 400; }
 .banner-subtitle { font-size: 1.15rem; }
 .banner-subtitle p { margin: 0.25rem 0; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 .page-title { margin-top: 2rem; }
