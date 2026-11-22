@@ -4,6 +4,7 @@ title: Resources
 permalink: /resources
 banner: /assets/images/banners/resources.webp
 banner_position: 50% 71%
+section_links: false   # the list below already links to every section
 ---
 
 - **[Tensor networks]({{ '/resources/tensor-networks' | relative_url }})** - Links to introductory material for tensor networks, useful webpages, and a selected introduction to the topic of tensor networks for classical spin systems.
