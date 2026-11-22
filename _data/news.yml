@@ -1,0 +1,36 @@
+# Homepage announcements written by hand (newest first is easiest to read,
+# but the homepage sorts them by date anyway).
+#
+# News about new preprints and publications is generated AUTOMATICALLY
+# (_data/news_auto.yml) - do not add them here. Talks from _data/talks.yml
+# appear automatically in the events list.
+#
+#   date:  "YYYY-MM" or "YYYY-MM-DD" - always in quotes!
+#   title: short label shown in orange (Markdown allowed, e.g. links)
+#   text:  optional longer text (Markdown allowed)
+#   show_in_events: true = show in the events list at the top (with the talks)
+#          instead of the "news" list below it (unless it also has a text)
+
+- date: "2026-10"
+  title: Co-organizing the [GDR MAQ-PHEE plenary meeting](https://maq-phee-2026.sciencesconf.org/)
+  show_in_events: true
+
+- date: "2026-08"
+  title: Advanced working group on kinetic magnetism, Cambridge
+  text: >-
+    thanks to Claudio Castelnovo and Roderich Moessner for organizing this
+    exciting workshop. I am looking forward to see where the field goes.
+
+- date: "2026-07"
+  title: TEMM2026
+  text: I presented our work on a topological staircase in a constrained kagome model.
+
+- date: "2026-06"
+  title: Quantum Thermalization workshop
+  text: thanks to the organizers for a very instructive workshop!
+
+- date: "2025-12"
+  title: Invited talk
+  text: >-
+    GDR MESO Plenary Meeting, Aussois - *Tensor networks for classical
+    statistical mechanics* (part of a special session on tensor networks)

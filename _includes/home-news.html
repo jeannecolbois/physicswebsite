@@ -1,0 +1,16 @@
+{%- comment -%}
+  News list: hand-written news (_data/news.yml) + automatic news about
+  preprints and publications (_data/news_auto.yml), newest first.
+{%- endcomment -%}
+{%- assign manual = site.data.news | where_exp: "n", "n.show_in_events != true or n.text" -%}
+{%- assign items = manual | concat: site.data.news_auto | sort: "date" | reverse -%}
+<ul class="dated-list news">
+{%- for n in items limit: site.home.news_items %}
+  <li>
+    <span class="date">{% include date.html date=n.date %}</span>
+    <span><span class="label">{% include inline-md.html text=n.title %}</span>
+      {%- if n.text %} - {% include inline-md.html text=n.text %}{% endif -%}
+    </span>
+  </li>
+{%- endfor %}
+</ul>

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Events list: talks with a month (_data/talks.yml) + news marked show_in_events.
+  Everything in the future (or this month) is shown as upcoming, plus the
+  most recent past ones (site.home.past_events). Rebuilt daily by GitHub Actions.
+{%- endcomment -%}
+{%- assign now = site.time | date: "%Y-%m" -%}
+{%- assign dated_talks = site.data.talks | where_exp: "t", "t.date contains '-'" -%}
+{%- assign news_events = site.data.news | where: "show_in_events", true -%}
+{%- assign events = dated_talks | concat: news_events | sort: "date" | reverse -%}
+{%- assign past_count = 0 -%}
+<ul class="dated-list events">
+{%- for e in events -%}
+  {%- assign upcoming = false -%}
+  {%- if e.date >= now -%}{%- assign upcoming = true -%}{%- endif -%}
+  {%- unless upcoming -%}
+    {%- if past_count >= site.home.past_events -%}{%- break -%}{%- endif -%}
+    {%- assign past_count = past_count | plus: 1 -%}
+  {%- endunless %}
+  <li>
+    <span class="date">{% include date.html date=e.date %}</span>
+    <span>
+      {%- if e.show_in_events -%}
+        {% include inline-md.html text=e.title %}
+      {%- else -%}
+        {% if e.type == "Invited" %}[Invited] {% endif -%}
+        {% if e.url %}<a href="{{ e.url }}">{{ e.event }}</a>{% else %}{{ e.event }}{% endif -%}
+        {% if e.location %} - {{ e.location }}{% endif -%}
+      {%- endif -%}
+      {%- if upcoming %} <span class="upcoming-tag">upcoming</span>{% endif -%}
+    </span>
+  </li>
+{%- endfor %}
+</ul>

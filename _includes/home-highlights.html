@@ -1,0 +1,27 @@
+{%- comment -%}
+  "Highlights <year>": hand-written items (_data/highlights.yml) + the journal
+  publications of that year (automatic). Shows the site.home.highlight_years
+  most recent years.
+{%- endcomment -%}
+{%- assign highlighted = site.data.publications | where: "highlight", true -%}
+{%- assign pub_years = highlighted | map: "year" -%}
+{%- assign manual_years = site.data.highlights | map: "year" -%}
+{%- assign years = pub_years | concat: manual_years | uniq | sort | reverse -%}
+{%- for year in years limit: site.home.highlight_years %}
+<h2>Highlights {{ year }}</h2>
+{%- assign entry = site.data.highlights | where: "year", year | first -%}
+{%- assign year_pubs = highlighted | where: "year", year -%}
+{%- assign placed = false %}
+<ul class="highlights">
+  {%- for item in entry.items -%}
+    {%- if item == "publications" -%}
+      {%- include highlight-pubs.html pubs=year_pubs -%}
+      {%- assign placed = true -%}
+    {%- else %}
+  <li><span class="label">{% include inline-md.html text=item.title %}</span>
+    {%- if item.text %} - {% include inline-md.html text=item.text %}{% endif %}</li>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless placed -%}{%- include highlight-pubs.html pubs=year_pubs -%}{%- endunless %}
+</ul>
+{%- endfor %}

@@ -1,0 +1,4 @@
+{%- for p in include.pubs %}
+  <li><span class="label">{% if p.url %}<a href="{{ p.url }}">{{ p.highlight_label }}</a>{% else %}{{ p.highlight_label }}{% endif %}</span>
+    - {{ p.title }}{% if p.arxiv %} (<a href="{{ p.arxiv_url }}">arXiv:{{ p.arxiv }}</a>){% endif %}</li>
+{%- endfor %}

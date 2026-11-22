@@ -1,0 +1,32 @@
+---
+layout: default
+title: Home
+---
+{%- comment -%}
+  Homepage. The introduction text is below; the news, events and highlights
+  come from _data/ (news.yml, talks.yml, highlights.yml, and the automatic
+  news_auto.yml / publications.yml).
+{%- endcomment -%}
+<div class="container">
+  <p class="intro-welcome">Welcome to my website! I'm Jeanne Colbois and I work on the</p>
+  <section class="hero">
+    <h2>Quantum and classical statistical mechanics<br>of magnetic systems</h2>
+  </section>
+</div>
+
+<section class="container intro">
+  <h2 class="research-lines">Localization | Frustrated magnetism | Tensor networks</h2>
+  <p>To understand fundamental magnetic properties of quantum matter, we study simplified models on a lattice using advanced numerical techniques. We strive to make predictions which can be challenged or verified by the experiments of our colleagues in materials as well as in artificial systems at every scale.</p>
+  <p>My group is part of the <a href="https://neel.cnrs.fr/equipes-poles-et-services/theorie-de-la-matiere-condensee-tmc">Theory of Condensed Matter (TMC) team</a> at <a href="https://neel.cnrs.fr/">Institut Néel</a>, a <a href="https://www.cnrs.fr/en">CNRS</a> lab in Grenoble.</p>
+  <p>My publications can be found on <a href="https://scholar.google.com/citations?user=2gwVP5cAAAAJ&amp;hl=en">google scholar</a> and <a href="https://arxiv.org/search/?query=jeanne+colbois&amp;searchtype=all">arXiv</a> and my talk slides <a href="https://slides.com/jeannecolbois">here</a>.</p>
+  <p>Contact: firstname (dot) lastname (at) neel (dot) cnrs (dot) fr</p>
+</section>
+
+<img class="home-figure" src="{{ '/assets/images/frustration.svg' | relative_url }}" alt="Drawing: a physicist puzzling over ordered spins, another over frustrated spins on a triangle">
+
+<section class="container home-news">
+  <h2>Recent news and upcoming events</h2>
+  {% include home-events.html %}
+  {% include home-news.html %}
+  {% include home-highlights.html %}
+</section>

@@ -1,0 +1,247 @@
+# My talks, newest first. They are shown in this order on the Talks page.
+#
+#   date:     "YYYY-MM" (or "YYYY-MM-DD", or just "YYYY" if unknown) - always in quotes!
+#             Talks with a month also appear on the homepage ("upcoming" while in the future).
+#   event:    name of the conference / seminar / institution
+#   location: city, country (optional)
+#   host:     optional
+#   type:     Invited, Contributed, ... (optional)
+#   title:    title of the talk (optional)
+#   url:      link to the event (optional)
+#   slides:   link to the slides (optional)
+
+# ---------------------------------------------------------------- 2026
+- date: "2026-09"
+  event: NGSCES 2026
+  location: Aarhus, Denmark
+  type: Invited
+
+- date: "2026-07"
+  event: TEMM 2026
+  location: Oxford, UK
+  type: Invited
+  title: Topological staircase in a constrained kagome model
+
+- date: "2026-06"
+  event: Quantum Thermalization - FOR 5522
+  location: Göttingen, Germany
+  type: Invited
+
+- date: "2026-02"
+  event: TCM seminar
+  location: Cambridge, UK
+
+- date: "2026-01"
+  event: FIXNET workshop
+  location: Zürich, Switzerland
+  type: Contributed
+  title: What can classical frustrated magnets tell us about tensor networks?
+
+- date: "2026"
+  event: Séminaire Probabilités, Institut Fourier
+  location: Grenoble, France
+  host: Cécilia Lancien
+  type: Invited
+  title: "Tensor networks for physics by counting: Ising models, ice, and tilings"
+
+# ---------------------------------------------------------------- 2025
+- date: "2025-12"
+  event: Plenary session of the GDR Quantum mesoscopic physics
+  location: Aussois, France
+  type: Invited
+  title: Introduction to tensor networks for classical spin systems
+
+- date: "2025"
+  event: QuantAlps Days
+  location: Grenoble, France
+  type: Invited
+  title: Long-range correlations and cat states in a many-body localized regime
+
+- date: "2025"
+  event: CPTGA
+  location: Annecy, France
+  type: Invited
+  title: Tensor networks for classical frustrated spin systems
+
+- date: "2025"
+  event: Néel Institute Seminar
+  location: Grenoble, France
+  type: Invited
+  title: "Tensor networks for physics from counting: Ising models, ice, and dominoes"
+
+- date: "2025"
+  event: Bielefeld University seminar
+  location: Bielefeld, Germany
+  host: Adrien Florio
+  type: Invited
+  title: From Anderson to Many-body localization
+
+- date: "2025"
+  event: CPHT seminar, Ecole Polytechnique
+  location: Palaiseau, France
+  host: Karyn Le Hur
+  type: Invited
+  title: Topological devil's step in a constrained kagome Ising antiferromagnet
+
+- date: "2025"
+  event: 'DFG International Conference "Quantum thermalization in closed systems: From theory to experiments"'
+  location: MPQ Garching, Germany
+  type: Invited
+  title: Instabilities and many-body localization in the random-field XXZ chain
+
+- date: "2025"
+  event: Entanglement in strongly correlated systems
+  location: Benasque, Spain
+  type: Contributed
+  title: Interaction-driven instabilities in the random-field XXZ chain
+
+# ---------------------------------------------------------------- 2024
+- date: "2024"
+  event: IPS Meeting 2024, NTU
+  location: Singapore
+  type: Invited
+  title: Interaction-Driven Instabilities in the Random-Field XXZ Chain
+
+- date: "2024"
+  event: Majulab Day
+  location: Singapore
+  type: Contributed
+  title: "Instabilities in random spin chains: extreme magnetization and correlations"
+
+# ---------------------------------------------------------------- 2023
+- date: "2023"
+  event: IQTN Workshop "Tensor networks for constrained systems", TU Delft
+  location: The Netherlands
+  type: Invited
+  title: Tensor networks and limits of frustrated Ising models
+
+- date: "2023"
+  event: YITP long term workshop "Quantum Information, Quantum Matter and Quantum Gravity"
+  location: Kyoto, Japan
+  type: Invited
+  title: Extreme Value Statistics in Random Spin Chains
+
+- date: "2023"
+  event: NanoX-Fermi Days
+  location: Toulouse, France
+  type: Invited
+  title: Extreme Statistics in Random Spin Chains
+
+- date: "2023"
+  event: LPMMC-NEEL Theory seminars, Université Grenoble-Alpes
+  location: Grenoble, France
+  host: Pierre Nataf
+  type: Invited
+  title: Extreme value statistics and localisation in random spin chains
+
+- date: "2023"
+  event: MCBT Seminar, Institut Néel
+  location: Grenoble, France
+  host: Benjamin Canals
+  type: Invited
+  title: Introduction to tensor networks for frustrated Ising models
+
+- date: "2023"
+  event: Universiteit Leiden
+  location: The Netherlands
+  host: Jordi Tura group
+  type: Invited
+  title: Extreme value statistics and localisation in random spin chains
+
+- date: "2023"
+  event: OIST
+  location: Okinawa, Japan
+  host: Nic Shannon
+  type: Invited
+  title: Constrained limits of classical frustrated Ising models (Online seminar)
+
+- date: "2023"
+  event: Entanglement in strongly correlated systems
+  location: Benasque, Spain
+  type: Contributed
+  title: Extreme value statistics and localisation in random spin chains
+
+- date: "2023"
+  event: Grete Hermann Network Workshop 2023
+  location: Würzburg, Germany
+  type: Contributed
+  title: Extreme value statistics and localisation in random spin chains
+
+# ---------------------------------------------------------------- 2022
+- date: "2022"
+  event: IISER Pune
+  location: India
+  host: Prof. G. J. Sreejith
+  type: Invited
+  title: "Tensor networks for two-dimensional frustrated Ising models: partial lifting of a macroscopic degeneracy (Online talk)"
+
+- date: "2022"
+  event: University of Göttingen
+  location: Germany
+  host: PD Dr. Salvatore Manmana
+  type: Invited
+  title: Tensor networks for frustrated Ising models, and partial lifting of a macroscopic degeneracy
+
+- date: "2022"
+  event: Online Artificial Spin Ice Sessions (OASIS) 2021
+  type: Invited
+  title: Artificial out-of-plane Ising antiferromagnet on the kagome lattice with very small farther-neighbour couplings (Online talk)
+
+- date: "2022"
+  event: JMC 2022 (Condensed matter days 2022)
+  location: Lyon, France
+  type: Contributed
+  title: Partial lifting of degeneracy in the J1-J2-J3 Ising antiferromagnet on the kagome lattice
+
+- date: "2022"
+  event: GDR MEETICC 2022
+  location: Ax-Les-Thermes, France
+  type: Contributed
+  title: Incomplete lifting of degeneracy in the J1-J2-J3 Ising antiferromagnet on the kagome lattice
+
+- date: "2022"
+  event: Entanglement in strongly correlated systems 2022
+  location: Benasque, Spain
+  type: Contributed
+  title: Incomplete lifting of degeneracy in the J1-J2-J3 Ising antiferromagnet on the kagome lattice
+
+- date: "2022"
+  event: Magnetism and Magnetic Materials Conference 2022
+  location: Online (New Orleans, United States)
+  type: Contributed
+  title: Artificial out-of-plane Ising antiferromagnet on the kagome lattice with very small farther-neighbor couplings
+
+# ---------------------------------------------------------------- 2021
+- date: "2021-01"
+  event: Max Planck Institute of Quantum Optics
+  location: Germany
+  host: Patrick Emonts, PhD student in Prof. Ignacio Cirac's group
+  type: Invited
+  title: Studying frustrated Ising models using tensor networks (Online seminar)
+
+# ---------------------------------------------------------------- 2020
+- date: "2020"
+  event: Magnetism and Magnetic Materials Conference 2020
+  location: Online (Florida, United States)
+  type: Contributed
+  title: New approaches to the nearest-neighbour (?) Ising antiferromagnet on the kagome lattice
+
+# ---------------------------------------------------------------- 2019
+- date: "2019"
+  event: Ghent University
+  location: Belgium
+  host: Prof. Frank Verstraete
+  type: Invited
+  title: Some ideas and an example for finding lower bounds for the ground state energies of short-range classical Ising models
+
+- date: "2019"
+  event: Annual Meeting of the Swiss Physical Society, Zürich University
+  location: Switzerland
+  type: Contributed
+  title: Progressive lifting of the ground-state degeneracy of the farther neighbour kagome Ising antiferromagnet
+
+- date: "2019"
+  event: Summer school on Quantum Magnetism, EPFL
+  location: Switzerland
+  type: Contributed
+  title: Farther-neighbour couplings in the kagome lattice

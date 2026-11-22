@@ -1,0 +1,27 @@
+---
+layout: page
+title: Talks
+permalink: /talks
+banner: /assets/images/banners/talks.webp
+banner_position: 50% 54%
+subtitle: "Presentation slides [here](https://slides.com/jeannecolbois)."
+---
+{%- comment -%} Edit the talks in _data/talks.yml {%- endcomment -%}
+{%- assign by_year = site.data.talks | group_by_exp: "t", "t.date | append: '' | slice: 0, 4" -%}
+{%- for group in by_year %}
+<h3 class="pub-year">{{ group.name }}</h3>
+{%- for t in group.items %}
+<div class="talk">
+  <div class="talk-venue">
+    {%- if t.url %}<a href="{{ t.url }}">{{ t.event }}</a>{% else %}{{ t.event }}{% endif -%}
+    {%- if t.location %}, {{ t.location }}{% endif -%}
+    {%- if t.host %} (host: {{ t.host }}){% endif -%}
+    {%- if t.type %} <span class="talk-type">[{{ t.type }}]</span>{% endif -%}
+    {%- if t.date contains '-' %} <span class="muted small">{% include date.html date=t.date %}</span>{% endif -%}
+  </div>
+  {%- if t.title %}
+  <div class="talk-title">{{ t.title }}{% if t.slides %} - <a href="{{ t.slides }}">slides</a>{% endif %}</div>
+  {%- endif %}
+</div>
+{%- endfor %}
+{%- endfor %}

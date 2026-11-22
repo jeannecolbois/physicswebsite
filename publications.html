@@ -1,0 +1,19 @@
+---
+layout: page
+title: Publications
+permalink: /publications
+banner: /assets/images/banners/publications.webp
+banner_position: 50% 69%
+subtitle: "[Google scholar](https://scholar.google.com/citations?user=2gwVP5cAAAAJ&hl=en) \\| [ArXiv](https://arxiv.org/search/?query=Colbois%2C+Jeanne&searchtype=author&abstracts=show&order=-announced_date_first&size=50)"
+---
+{%- comment -%}
+  This list is generated automatically from arXiv and Crossref
+  (scripts/update_publications.py). To adjust it, edit _data/publications_manual.yml.
+{%- endcomment -%}
+{%- assign by_year = site.data.publications | group_by: "year" -%}
+{%- for group in by_year %}
+<h3 class="pub-year">{{ group.name }}</h3>
+{%- for pub in group.items %}
+{% include publication.html pub=pub %}
+{%- endfor %}
+{%- endfor %}

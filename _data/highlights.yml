@@ -1,0 +1,35 @@
+# "Highlights <year>" sections on the homepage.
+#
+# Journal publications of each year are added AUTOMATICALLY (from
+# _data/publications.yml). Write here only the personal highlights.
+# Put the line `- publications` where the publications should be inserted
+# (otherwise they come last). A year with no entry here still gets a
+# section if it has publications.
+#
+#   title: shown in orange (Markdown allowed)
+#   text:  optional (Markdown allowed)
+
+- year: 2025
+  items:
+    - title: Matthieu Deschamps
+      text: Did a great Master's thesis with Benjamin Canals and I and joined the group as a PhD student.
+    - title: Greivin Alfaro Miranda's PhD jury
+      text: Humbled and honored that my first participation to a PhD jury is for such beautiful work.
+    - publications
+    - title: Theory seminars series [2025 speakers](/assets/files/TheorySeminars_2025.pdf)
+      text: Thanks to Serge Florens for the heavy lifting and letting me suggest several speakers.
+    - title: "[Several invited talks and seminars this year](/talks)"
+      text: Thanks again to all people involved for these exciting opportunities.
+    - title: "[Several preprints](/publications)"
+      text: Stay tuned!
+
+- year: 2024
+  items:
+    - title: STARTING CNRS POSITION AT INSTITUT NEEL
+    - publications
+    - title: Singapore
+      text: Thanks to Gabriel Lemarié and Shaffique Adam, and to NUS, CQT and Majulab for these 6 months.
+    - title: Two years in Toulouse
+      text: >-
+        Deeply grateful to Nicolas Laflorencie, Fabien Alet and the whole LPT
+        for everything I learned during these two exciting years (April 2022-April 2024)
