@@ -1,0 +1,80 @@
+# Updates the publication list from arXiv/Crossref, then builds and deploys
+# the site to GitHub Pages. Runs on every push, every night (so that the
+# "upcoming events" and new publications stay current), and on demand
+# (Actions tab > "Update and deploy" > Run workflow).
+name: Update and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 3 * * *"   # every day at 03:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the updated publication data
+  pages: write      # to deploy to GitHub Pages
+  id-token: write   # required by actions/deploy-pages
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Check data files and script
+        run: python -m unittest discover -s tests -v
+
+      - name: Update publications from arXiv and Crossref
+        run: python scripts/update_publications.py
+
+      - name: Commit updated publication data
+        run: |
+          if [ -n "$(git status --porcelain -- _data scripts/cache)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data scripts/cache
+            git commit -m "Update publications from arXiv and Crossref"
+            git pull --rebase
+            git push
+          else
+            echo "No new publication data."
+          fi
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build site with Jekyll
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
