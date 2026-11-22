@@ -1,0 +1,20 @@
+# Top menu. Items with "children" become a drop-down menu.
+- title: Welcome
+  url: /
+- title: Research
+  url: /research-1
+  children:
+    - title: Research lines
+      url: /research-1
+    - title: People
+      url: /people
+    - title: Publications
+      url: /publications
+    - title: Talks
+      url: /talks
+- title: Resources
+  url: /resources
+- title: Join Us
+  url: /workwithme
+- title: Contact
+  url: /contactus

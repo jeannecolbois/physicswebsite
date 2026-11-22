@@ -1,0 +1,23 @@
+<header class="site-header">
+  <nav class="container" aria-label="Main">
+    <ul class="menu">
+      {%- for item in site.data.navigation %}
+      {%- assign active = false %}
+      {%- if page.url == item.url or page.url == item.url | append: '.html' %}{% assign active = true %}{% endif %}
+      {%- for child in item.children %}
+        {%- if page.url == child.url or page.url == child.url | append: '.html' %}{% assign active = true %}{% endif %}
+      {%- endfor %}
+      <li class="menu-item{% if item.children %} has-dropdown{% endif %}">
+        <a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ item.title }}{% if item.children %} <span class="caret" aria-hidden="true"></span>{% endif %}</a>
+        {%- if item.children %}
+        <ul class="dropdown">
+          {%- for child in item.children %}
+          <li><a href="{{ child.url | relative_url }}">{{ child.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

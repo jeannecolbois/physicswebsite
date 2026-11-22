@@ -1,0 +1,34 @@
+# Site settings. After editing this file, restart `jekyll serve`.
+title: Tensors And Spins
+tagline: Jeanne Colbois' team
+author: Jeanne Colbois
+description: >-
+  Personal research website of Jeanne Colbois, CNRS researcher at Institut Néel
+  (Grenoble): quantum and classical statistical mechanics of magnetic systems.
+url: "https://physics.colbois.ch"
+baseurl: ""
+lang: en
+timezone: Europe/Paris
+
+# Homepage settings
+home:
+  past_events: 6        # how many past talks/events to keep in the events list
+  news_items: 10        # how many items in "Recent news"
+  highlight_years: 3    # how many "Highlights <year>" sections to show
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Makefile
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - scripts/
+  - tests/
