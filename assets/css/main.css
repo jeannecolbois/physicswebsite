@@ -205,7 +205,7 @@ strong, b { font-weight: 600; }
 /* ---------- Talks ---------- */
 .talk { margin-bottom: 1rem; }
 .talk-venue { font-weight: 600; }
-.talk-type { color: var(--accent); }
+.talk-type { color: var(--text); font-weight: 400; }
 .talk-title { font-style: italic; color: var(--text-muted); }
 
 /* ---------- Generic content (Markdown pages) ---------- */
