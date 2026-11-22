@@ -1,13 +1,13 @@
 {%- comment -%}
   Page title banner with a background photo, as on the original site.
   Front matter: banner (image path), banner_position (CSS background-position),
-  title_line2 (optional second title line, same size, not bold),
+  title_line2 (optional second title line, same style as the title),
   subtitle (Markdown, optional).
 {%- endcomment -%}
 {%- if page.banner %}
 <div class="container">
   <section class="banner" style="--banner-image: url('{{ page.banner | relative_url }}'); --banner-position: {{ page.banner_position | default: '50% 50%' }};">
-    <h1>{{ page.title }}{% if page.title_line2 %}<br><span class="banner-line2">{{ page.title_line2 }}</span>{% endif %}</h1>
+    <h1>{{ page.title }}{% if page.title_line2 %}<br>{{ page.title_line2 }}{% endif %}</h1>
     {%- if page.subtitle %}
     <div class="banner-subtitle">{{ page.subtitle | markdownify }}</div>
     {%- endif %}
