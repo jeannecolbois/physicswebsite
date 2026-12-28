@@ -152,6 +152,34 @@ def normalize_title(title: str) -> str:
     return " ".join(text.split())
 
 
+# Imported text (from arXiv and Crossref, i.e. typed by other people) is shown on the
+# site, sometimes through Markdown. These characters could create links, attributes
+# ({: ...}) or code there, so they are written as HTML character references: they look
+# the same in the browser but have no effect.
+_MARKDOWN_SPECIAL = str.maketrans({c: f"&#{ord(c)};" for c in "[]*_`\\{}"})
+
+ARXIV_ID_RE = re.compile(r"\d{4}\.\d{4,5}|[a-z][a-z.-]*(\.[A-Z]{2})?/\d{7}")
+DOI_RE = re.compile(r"10\.\d{4,9}/\S+")
+
+
+def neutralize_markdown(text: str) -> str:
+    """Make already HTML-escaped text inert for Markdown too."""
+    return text.translate(_MARKDOWN_SPECIAL)
+
+
+def safe_text(text: str) -> str:
+    """Plain text from arXiv/Crossref -> text that is safe in HTML and in Markdown."""
+    return neutralize_markdown(html.escape(" ".join(str(text).split()), quote=True))
+
+
+def doi_url(doi: str) -> str:
+    """Link to a DOI, or "" if it does not look like one."""
+    if not DOI_RE.fullmatch(doi):
+        log.warning("Ignoring invalid DOI %r", doi)
+        return ""
+    return "https://doi.org/" + urllib.parse.quote(doi, safe="/.-_;:")
+
+
 def titles_match(a: str, b: str, threshold: float = 0.9) -> bool:
     na, nb = normalize_title(a), normalize_title(b)
     if not na or not nb:
@@ -169,7 +197,7 @@ def _latex_math_to_html(math: str) -> str:
     text = re.sub(r"_(\w)", r"<sub>\1</sub>", text)
     text = re.sub(r"\^\{([^}]*)\}", r"<sup>\1</sup>", text)
     text = re.sub(r"\^(\w)", r"<sup>\1</sup>", text)
-    return text.replace("{", "").replace("}", "")
+    return neutralize_markdown(text.replace("{", "").replace("}", ""))
 
 
 def latex_to_html(title: str) -> str:
@@ -178,7 +206,8 @@ def latex_to_html(title: str) -> str:
     parts = re.split(r"\$([^$]*)\$", title)
     out = []
     for i, part in enumerate(parts):
-        out.append(_latex_math_to_html(part) if i % 2 else html.escape(part, quote=False))
+        out.append(_latex_math_to_html(part) if i % 2
+                   else neutralize_markdown(html.escape(part, quote=False)))
     return "".join(out)
 
 
@@ -402,6 +431,9 @@ def build_publications(cache: dict[str, Any], manual: dict[str, Any]) -> list[di
     for arxiv_id, record in cache.items():
         if arxiv_id in excluded:
             continue
+        if not ARXIV_ID_RE.fullmatch(arxiv_id):
+            log.warning("Skipping entry with invalid arXiv identifier %r", arxiv_id)
+            continue
         a = record["arxiv"]
         j = record.get("journal")
         o = overrides.get(arxiv_id) or {}
@@ -409,8 +441,8 @@ def build_publications(cache: dict[str, Any], manual: dict[str, Any]) -> list[di
             authors = [short_author(g, f) for g, f in j["authors"]]
         else:
             authors = [short_author(*split_name(n)) for n in a["authors"]]
-        authors = [me if same_person(x, accepted + [me]) else x for x in authors]
-        full_names = [n for n in a["authors"] if not same_person(n, accepted)]
+        authors = [me if same_person(x, accepted + [me]) else safe_text(x) for x in authors]
+        full_names = [safe_text(n) for n in a["authors"] if not same_person(n, accepted)]
         pub: dict[str, Any] = {
             "id": arxiv_id,
             "title": o.get("title") or latex_to_html(a["title"]),
@@ -425,18 +457,21 @@ def build_publications(cache: dict[str, Any], manual: dict[str, Any]) -> list[di
                 "kind": "article",
                 "date": j["published"] or a["submitted"],
                 "doi": j["doi"],
-                "url": f"https://doi.org/{j['doi']}",
-                "journal": j["journal"],
-                "journal_label": journal_label(j["journal"], j["journal_short"]),
-                "citation": citation(j),
+                "url": doi_url(j["doi"]),
+                "journal": safe_text(j["journal"]),
+                "journal_label": safe_text(journal_label(j["journal"], j["journal_short"])),
+                "citation": safe_text(citation(j)),
             })
         elif a.get("journal_ref"):  # published, but Crossref data unavailable
-            pub.update({"kind": "article", "date": a["submitted"], "citation": a["journal_ref"],
-                        "journal": a["journal_ref"], "journal_label": a["journal_ref"]})
+            ref = safe_text(a["journal_ref"])
+            pub.update({"kind": "article", "date": a["submitted"], "citation": ref,
+                        "journal": ref, "journal_label": ref})
             if a.get("doi"):
-                pub.update({"doi": a["doi"], "url": f"https://doi.org/{a['doi']}"})
+                pub.update({"doi": a["doi"], "url": doi_url(a["doi"])})
         else:
             pub.update({"kind": "preprint", "date": a["submitted"]})
+        if "doi" in pub and not pub["url"]:  # invalid DOI: no link
+            del pub["doi"], pub["url"]
         if "editor" in a.get("journal_ref", "").lower() and "suggestion" in a["journal_ref"].lower():
             pub["badge"] = "Editor's suggestion"
         for key in ("badge", "links", "highlight", "highlight_label", "announce",

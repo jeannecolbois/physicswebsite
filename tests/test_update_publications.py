@@ -135,11 +135,11 @@ class BuildPublications(unittest.TestCase):
     def setUp(self):
         self.cache = {
             "2004.13526": record("2004.13526", "2020-04-28", ["Oleg Sotnikov", "J. Colbois"],
-                                 journal("10.1/a", "2021-02-10")),
+                                 journal("10.1000/a", "2021-02-10")),
             "2006.14341": record("2006.14341", "2020-06-25", ["Bram Vanhecke", "Jeanne Colbois"],
-                                 journal("10.1/b", "2021-01-14")),
+                                 journal("10.1000/b", "2021-01-14")),
             "2510.24704": record("2510.24704", "2025-10-28", ["Ashirbad Padhan", "Jeanne Colbois"],
-                                 journal("10.1/c", "2026-05-15", "Physical Review Letters",
+                                 journal("10.1000/c", "2026-05-15", "Physical Review Letters",
                                          "Phys. Rev. Lett.")),
             "2512.09029": record("2512.09029", "2025-12-09", ["Jeanne Colbois", "Natalia Chepiga"]),
             "0000.00000": record("0000.00000", "2025-01-01", ["Jeanne Colbois"]),
@@ -181,8 +181,9 @@ class BuildPublications(unittest.TestCase):
         self.assertFalse(self.by_id["2512.09029"]["highlight"])
 
     def test_editors_suggestion_detected_from_journal_ref(self):
-        cache = {"1": record("1", "2025-04-14", ["Jeanne Colbois"], journal("10.1/d", "2025-12-15"),
-                             journal_ref="Phys. Rev. B 112, 224207 (2025). Editors' Suggestion")}
+        cache = {"2504.00001": record("2504.00001", "2025-04-14", ["Jeanne Colbois"],
+                                      journal("10.1000/d", "2025-12-15"),
+                                      journal_ref="Phys. Rev. B 112, 224207 (2025). Editors' Suggestion")}
         pub = up.build_publications(cache, MANUAL)[0]
         self.assertEqual(pub["badge"], "Editor's suggestion")
         self.assertEqual(pub["highlight_label"], "PRB Editor's suggestion")
@@ -192,7 +193,7 @@ class BuildNews(unittest.TestCase):
     def test_preprint_and_publication_news(self):
         cache = {
             "2510.24704": record("2510.24704", "2025-10-28", ["Ashirbad Padhan", "Jeanne Colbois"],
-                                 journal("10.1/c", "2026-05-15", "Physical Review Letters",
+                                 journal("10.1000/c", "2026-05-15", "Physical Review Letters",
                                          "Phys. Rev. Lett.")),
             "2512.09029": record("2512.09029", "2025-12-09", ["Jeanne Colbois", "Natalia Chepiga"]),
         }
@@ -201,21 +202,83 @@ class BuildNews(unittest.TestCase):
                          [("2026-05", "PRL"), ("2025-12", "New preprint"),
                           ("2025-10", "New preprint")])
         self.assertIn("with Natalia Chepiga", news[1]["text"])
-        self.assertIn("[Physical Review Letters](https://doi.org/10.1/c)", news[0]["text"])
+        self.assertIn("[Physical Review Letters](https://doi.org/10.1000/c)", news[0]["text"])
 
     def test_no_preprint_news_when_published_before_arxiv(self):
-        cache = {"1": record("1", "2026-09-07", ["Jeanne Colbois"],
-                             journal("10.1/e", "2026-08-27", "Nature Communications", "Nat Commun"))}
+        cache = {"2504.00001": record("2504.00001", "2026-09-07", ["Jeanne Colbois"],
+                             journal("10.1000/e", "2026-08-27", "Nature Communications", "Nat Commun"))}
         news = up.build_news(up.build_publications(cache, MANUAL))
         self.assertEqual([n["title"] for n in news], ["Nat. Commun."])
 
     def test_announce_false_and_custom_text(self):
-        manual = dict(MANUAL, overrides={"1": {"announce": False},
-                                         "2": {"news_preprint": "Custom!"}})
-        cache = {"1": record("1", "2026-01-01", ["Jeanne Colbois"]),
-                 "2": record("2", "2026-02-01", ["Jeanne Colbois"])}
+        manual = dict(MANUAL, overrides={"2504.00001": {"announce": False},
+                                         "2602.00002": {"news_preprint": "Custom!"}})
+        cache = {"2504.00001": record("2504.00001", "2026-01-01", ["Jeanne Colbois"]),
+                 "2602.00002": record("2602.00002", "2026-02-01", ["Jeanne Colbois"])}
         news = up.build_news(up.build_publications(cache, manual))
         self.assertEqual([n["text"] for n in news], ["Custom!"])
+
+
+class ImportedTextIsSafe(unittest.TestCase):
+    """Text from arXiv/Crossref is typed by other people: it must not become HTML or links."""
+
+    ATTACKS = ['<script>alert(1)</script>', '<img src=x onerror=alert(1)>',
+               '[click](javascript:alert(1))', '*x*{: onmouseover="alert(1)"}', '`code`']
+
+    def assert_inert(self, text):
+        for bad in ("<script", "<img", "](javascript", "{:", "`"):
+            self.assertNotIn(bad, text)
+
+    def test_safe_text(self):
+        for attack in self.ATTACKS:
+            self.assert_inert(up.safe_text(attack))
+        self.assertEqual(up.safe_text("Tom & Jerry"), "Tom &amp; Jerry")
+
+    def test_title_with_markdown_or_html(self):
+        for attack in self.ATTACKS:
+            self.assert_inert(up.latex_to_html(attack + " and $J_1 [x](javascript:y)$"))
+
+    def test_every_imported_field_is_escaped(self):
+        evil = self.ATTACKS[1] + " " + self.ATTACKS[2] + " " + self.ATTACKS[3]
+        cache = {
+            "2601.00001": record("2601.00001", "2026-01-05", ["Jeanne Colbois", evil],
+                                 journal_ref=evil),
+            "2602.00002": record("2602.00002", "2026-02-05", ["Jeanne Colbois", evil],
+                                 journal("10.1000/x", "2026-03-01", evil, evil)),
+        }
+        cache["2601.00001"]["arxiv"]["title"] = evil
+        cache["2602.00002"]["journal"]["authors"] = [["Jeanne", "Colbois"], [evil, evil]]
+        pubs = up.build_publications(cache, MANUAL)
+        news = up.build_news(pubs)
+        self.assertEqual(len(pubs), 3)  # 2 papers + the thesis from MANUAL
+        for pub in pubs:
+            for key in ("title", "citation", "journal", "journal_label", "highlight_label"):
+                self.assert_inert(str(pub.get(key, "")))
+            for name in pub.get("authors", []) + pub.get("coauthors", []):
+                self.assert_inert(name)
+        for item in news:
+            self.assert_inert(item["text"])
+
+    def test_bad_doi_gives_no_link(self):
+        cache = {"2603.00003": record("2603.00003", "2026-03-05", ["Jeanne Colbois"],
+                                      journal('10.1000/x"><script>alert(1)', "2026-04-01"))}
+        cache_bad = {"2603.00003": record("2603.00003", "2026-03-05", ["Jeanne Colbois"],
+                                          journal("javascript:alert(1)", "2026-04-01"))}
+        pub = up.build_publications(cache, MANUAL)[0]
+        for char in '"<>()':                    # percent-encoded in the link
+            self.assertNotIn(char, pub["url"])
+        self.assertTrue(pub["url"].startswith("https://doi.org/10.1000/x"))
+        pub = up.build_publications(cache_bad, MANUAL)[0]
+        self.assertNotIn("url", pub)
+        self.assertNotIn("doi", pub)
+
+    def test_bad_arxiv_id_is_skipped(self):
+        cache = {'2604.00004"><script>': record('2604.00004"><script>', "2026-04-05",
+                                                ["Jeanne Colbois"]),
+                 "cond-mat/0601001": record("cond-mat/0601001", "2006-01-01",
+                                            ["Jeanne Colbois"])}
+        ids = [p["id"] for p in up.build_publications(cache, MANUAL)]
+        self.assertEqual(sorted(ids), ["cond-mat/0601001", "phd-thesis"])
 
 
 if __name__ == "__main__":
