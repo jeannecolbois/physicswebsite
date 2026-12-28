@@ -1,0 +1,45 @@
+# Every night, looks for new papers on arXiv/Crossref. If the website should
+# change, opens a pull request assigned to the repository owner (GitHub sends an
+# email). Nothing is published until the pull request is merged.
+# On demand: Actions tab > "Scan for updates" > Run workflow.
+#
+# Needs: Settings > Actions > General > Workflow permissions >
+#        "Allow GitHub Actions to create and approve pull requests".
+name: Scan for updates
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # every day at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write        # to push the branch with the suggested changes
+  pull-requests: write   # to open the pull request
+
+concurrency:
+  group: scan
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Check data files and scripts
+        run: python -m unittest discover -s tests -v
+
+      - name: Scan, and open a pull request if needed
+        run: scripts/propose_update.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}

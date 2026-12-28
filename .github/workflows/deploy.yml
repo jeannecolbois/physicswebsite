@@ -1,8 +1,8 @@
-# Updates the publication list from arXiv/Crossref, then builds and deploys
-# the site to GitHub Pages. Runs on every push, every night (so that the
-# "upcoming events" and new publications stay current), and on demand
-# (Actions tab > "Update and deploy" > Run workflow).
-name: Update and deploy
+# Builds and deploys the site to GitHub Pages. Runs on every push (including
+# merged pull requests), every night (so that "upcoming events" stay current),
+# and on demand (Actions tab > "Build and deploy" > Run workflow).
+# New papers are looked for separately, see scan.yml.
+name: Build and deploy
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # to commit the updated publication data
+  contents: read
   pages: write      # to deploy to GitHub Pages
   id-token: write   # required by actions/deploy-pages
 
@@ -36,21 +36,8 @@ jobs:
       - name: Check data files and script
         run: python -m unittest discover -s tests -v
 
-      - name: Update publications from arXiv and Crossref
-        run: python scripts/update_publications.py
-
-      - name: Commit updated publication data
-        run: |
-          if [ -n "$(git status --porcelain -- _data scripts/cache)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add _data scripts/cache
-            git commit -m "Update publications from arXiv and Crossref"
-            git pull --rebase
-            git push
-          else
-            echo "No new publication data."
-          fi
+      - name: Apply hand edits from publications_manual.yml
+        run: python scripts/update_publications.py --offline
 
       - uses: ruby/setup-ruby@v1
         with:
