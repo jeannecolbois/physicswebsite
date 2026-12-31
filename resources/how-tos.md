@@ -47,10 +47,11 @@ Figures
 
 - [Make your plots readable](https://www.color-blindness.com/coblis-color-blindness-simulator/) for people who suffer from colorblindness
 
-## Coding
+## Programming
 
 - **Use git. You need version control.**
-- Unit testing: see for instance this [blog post](https://patrickemonts.com/post/unit_test/) by Patrick Emonts.
+- [The Missing Semester from CS @MIT](https://missing.csail.mit.edu/) is tremendously helpful and involves a discussion of agentic coding.  
+- Tests are key in building confidence in your code. The basics are unit tests, see for instance this [blog post](https://patrickemonts.com/post/unit_test/) by Patrick Emonts
 - This [list of ideas](https://learn.vscode.one/?ref=vscode.one) on how to use VS code
 
 ## Applying
